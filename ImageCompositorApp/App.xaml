@@ -1,0 +1,181 @@
+<Application x:Class="ImageCompositorApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="PrimaryColor" Color="#6366F1" />
+      <SolidColorBrush x:Key="PrimaryDarkColor" Color="#4F46E5" />
+      <SolidColorBrush x:Key="SecondaryColor" Color="#8B5CF6" />
+      <SolidColorBrush x:Key="BackgroundColor" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TextPrimary" Color="#1E293B" />
+      <SolidColorBrush x:Key="TextSecondary" Color="#64748B" />
+      <SolidColorBrush x:Key="BorderColor" Color="#E2E8F0" />
+      <SolidColorBrush x:Key="SuccessColor" Color="#10B981" />
+      <SolidColorBrush x:Key="WarningColor" Color="#F59E0B" />
+      <SolidColorBrush x:Key="InfoColor" Color="#3B82F6" />
+      <SolidColorBrush x:Key="ErrorColor" Color="#EF4444" />
+      <Style x:Key="ModernButton" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                <Border.Effect>
+                  <DropShadowEffect Color="#6366F1" BlurRadius="8" ShadowDepth="2" Opacity="0.3" />
+                </Border.Effect>
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="{StaticResource PrimaryDarkColor}" />
+          </Trigger>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="Background" Value="#CBD5E1" />
+            <Setter Property="Foreground" Value="#94A3B8" />
+            <Setter Property="Effect" Value="{x:Null}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="QuickToggleButton" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="FontSize" Value="9" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}" />
+          </Trigger>
+          <Trigger Property="IsChecked" Value="True">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="SecondaryButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ModernButton}">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}" />
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#F1F5F9" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="QuickButton" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="FontSize" Value="9" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="ModernGroupBox" TargetType="{x:Type GroupBox}">
+        <Setter Property="Background" Value="{StaticResource CardBackground}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Margin" Value="0,0,0,2" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type GroupBox}">
+              <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="{TemplateBinding Margin}">
+                <Border.Effect>
+                  <DropShadowEffect Color="#000000" BlurRadius="6" ShadowDepth="0" Opacity="0.05" />
+                </Border.Effect>
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Text="{TemplateBinding Header}" FontSize="9" FontWeight="Bold" Margin="0,0,0,2" Foreground="{StaticResource TextPrimary}" />
+                  <ContentPresenter Grid.Row="1" />
+                </Grid>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ModernTextBox" TargetType="{x:Type TextBox}">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="FontSize" Value="9" />
+        <Setter Property="Height" Value="Auto" />
+        <Setter Property="MinHeight" Value="20" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type TextBox}">
+              <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                <ScrollViewer x:Name="PART_ContentHost" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsFocused" Value="True">
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}" />
+            <Setter Property="BorderThickness" Value="2" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="ModernSlider" TargetType="{x:Type Slider}">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="Height" Value="Auto" />
+        <Setter Property="MinHeight" Value="14" />
+      </Style>
+      <Style x:Key="TagStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="6,2" />
+        <Setter Property="Margin" Value="2" />
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

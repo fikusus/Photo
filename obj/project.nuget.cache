@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "A7LL9kV7OBc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Danyla\\Documents\\Work\\.net\\Photo\\ImageCompositorApp-src\\ImageCompositorApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Danyla\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
+    "C:\\Users\\Danyla\\.nuget\\packages\\system.drawing.common\\8.0.0\\system.drawing.common.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
